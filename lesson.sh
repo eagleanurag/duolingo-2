@@ -46,3 +46,10 @@ for ((i = 0; i < LESSONS; i++)); do
 done
 
 echo "🎉 You won $XP XP"
+
+STATUS=$("${CURL[@]}" "https://www.duolingo.com/2017-06-30/users/$SUB?fields=streak,streakData" 2>/dev/null || true)
+if [[ -n "$STATUS" ]]; then
+	STREAK=$(jq -r '.streak // "?"' <<<"$STATUS" 2>/dev/null || echo "?")
+	END_DATE=$(jq -r '.streakData.currentStreak.endDate // "?"' <<<"$STATUS" 2>/dev/null || echo "?")
+	echo "🔥 Current streak: $STREAK days (latest active date: $END_DATE)"
+fi

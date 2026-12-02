@@ -2,7 +2,7 @@ name: Learn Duolingo
 
 on:
   schedule:
-    - cron: '0 9,22 * * *'
+    - cron: '17 3,9,15 * * *'
   workflow_dispatch:
     inputs:
       lessons:
@@ -21,6 +21,8 @@ jobs:
           DUOLINGO_JWT: ${{ secrets.DUOLINGO_JWT }}
           LESSONS: ${{ inputs.lessons || 1 }}
   delete-old-runs:
+    needs: study
+    if: always()
     runs-on: ubuntu-slim
     permissions:
       actions: write
@@ -31,5 +33,5 @@ jobs:
         with:
           token: ${{ github.token }}
           repository: ${{ github.repository }}
-          keep_minimum_runs: 0
-          retain_days: 0
+          keep_minimum_runs: 10
+          retain_days: 7
